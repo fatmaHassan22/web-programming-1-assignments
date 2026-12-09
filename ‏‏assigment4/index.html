@@ -1,0 +1,524 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fatma Hassan | Portfolio CV</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #f8f8f8;
+            color: #333;
+            line-height: 1.7;
+        }
+
+        :root {
+            --yellow: #f4c430;
+            --dark: #222;
+            --light-yellow: #fff6d8;
+            --white: #fff;
+        }
+
+        nav {
+            background-color: var(--dark);
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.15);
+        }
+
+        .logo {
+            color: var(--yellow);
+            font-size: 23px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--yellow);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 40px 25px;
+        }
+
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 55px;
+            background-color: white;
+            padding: 45px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+            margin-bottom: 40px;
+        }
+
+        .profile-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        .profile-image img {
+            width: 280px;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 20px;
+            border: 6px solid var(--yellow);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+        }
+
+        .about {
+            flex: 2;
+        }
+
+        .about h1 {
+            font-size: 34px;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        .about h3 {
+            color: #bd9200;
+            margin-bottom: 18px;
+            font-size: 19px;
+        }
+
+        .about p {
+            color: #666;
+            font-size: 15px;
+            line-height: 1.9;
+        }
+
+        section {
+            margin-bottom: 45px;
+            scroll-margin-top: 90px;
+        }
+
+        .section-title {
+            font-size: 25px;
+            color: var(--dark);
+            margin-bottom: 22px;
+            padding-left: 15px;
+            border-left: 5px solid var(--yellow);
+        }
+
+        .info-box {
+            background-color: white;
+            padding: 25px;
+            border-radius: 12px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .info-box p {
+            font-size: 15px;
+        }
+
+        .info-box strong {
+            color: #9c7800;
+        }
+
+        a {
+            color: #a27c00;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        a:hover {
+            color: var(--dark);
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 550px;
+        }
+
+        th {
+            background-color: var(--dark);
+            color: var(--yellow);
+            padding: 16px;
+            text-align: left;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        tr:nth-child(even) {
+            background-color: #fff9e8;
+        }
+
+        tr:hover {
+            background-color: #fff1bd;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .skill-card {
+            background-color: white;
+            padding: 25px 12px;
+            text-align: center;
+            border-radius: 12px;
+            border-bottom: 4px solid var(--yellow);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-7px);
+            background-color: var(--light-yellow);
+            box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+        }
+
+        .languages-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .language-card {
+            background-color: white;
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 5px solid var(--yellow);
+            font-size: 17px;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .contact-box {
+            background-color: var(--dark);
+            color: white;
+            padding: 35px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .contact-box h2 {
+            color: var(--yellow);
+            margin-bottom: 15px;
+        }
+
+        .contact-box p {
+            margin: 12px 0;
+        }
+
+        .contact-box a {
+            color: var(--yellow);
+            font-weight: bold;
+        }
+
+        .contact-box a:hover {
+            color: white;
+        }
+
+        footer {
+            background-color: #171717;
+            color: #ccc;
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+        }
+
+        footer span {
+            color: var(--yellow);
+        }
+
+        @media (max-width: 850px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 12px 20px;
+            }
+
+            .hero {
+                gap: 25px;
+                padding: 30px;
+            }
+
+            .profile-image img {
+                width: 220px;
+                height: 220px;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px 15px;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 25px 18px;
+            }
+
+            .profile-image img {
+                width: 200px;
+                height: 200px;
+            }
+
+            .about h1 {
+                font-size: 27px;
+            }
+
+            .info-box {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .languages-grid {
+                grid-template-columns: 1fr;
+            }
+
+            nav ul {
+                gap: 10px 15px;
+            }
+
+            nav ul li a {
+                font-size: 12px;
+            }
+
+            .section-title {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">Fatma Hassan.</div>
+
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#personal">Personal Info</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#languages">Languages</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+
+        <section class="hero" id="home">
+
+            <div class="profile-image">
+                <img src="fatma.png" alt="Fatma Hassan">
+            </div>
+
+            <div class="about">
+                <h1>Fatma Hassan</h1>
+                <h3>Front-End Developer</h3>
+
+                <p>
+                    I am a final-year IT student specializing in Front-End
+                    Development, with a strong focus on React and Next.js.
+                    I am passionate about building interactive, user-friendly,
+                    and responsive web applications. In addition to my web
+                    development skills, I have strong creative abilities in
+                    designing and illustrating cartoon characters using
+                    Adobe Illustrator. I enjoy combining technology and
+                    creativity to create engaging digital experiences.
+                </p>
+            </div>
+
+        </section>
+
+        <section id="personal">
+
+            <h2 class="section-title">Personal Information</h2>
+
+            <div class="info-box">
+
+                <p><strong>Name:</strong> Fatma Hassan</p>
+
+                <p><strong>Email:</strong>
+                    <a href="mailto:fatmamohhassan21@gmail.com">
+                        fatmamohhassan21@gmail.com
+                    </a>
+                </p>
+
+                <p><strong>Phone:</strong> 0598097012</p>
+
+                <p><strong>Address:</strong> Palestine, Gaza, Middle Area</p>
+
+                <p><strong>LinkedIn:</strong>
+                    <a href="https://www.linkedin.com/in/fatma-hassan-167865397"
+                    target="_blank" rel="noopener noreferrer">
+                        LinkedIn
+                    </a>
+                </p>
+
+                <p><strong>GitHub:</strong>
+                    <a href="https://github.com/fatmaHassan22"
+                    target="_blank" rel="noopener noreferrer">
+                        GitHub
+                    </a>
+                </p>
+
+            </div>
+
+        </section>
+
+        <section id="education">
+
+            <h2 class="section-title">Education</h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <tr>
+                        <th>University</th>
+                        <th>Degree</th>
+                        <th>Major</th>
+                        <th>Graduation Year</th>
+                    </tr>
+
+                    <tr>
+                        <td>Al-Aqsa University</td>
+                        <td>Bachelor's Degree</td>
+                        <td>Applied Information Technology</td>
+                        <td>2027</td>
+                    </tr>
+                </table>
+            </div>
+
+        </section>
+
+        <section id="skills">
+
+            <h2 class="section-title">My Skills</h2>
+
+            <div class="skills-grid">
+
+                <div class="skill-card">HTML</div>
+                <div class="skill-card">CSS</div>
+                <div class="skill-card">JavaScript</div>
+                <div class="skill-card">Tailwind</div>
+                <div class="skill-card">React</div>
+                <div class="skill-card">Next.js</div>
+                <div class="skill-card">Zustand</div>
+                <div class="skill-card">MySQL</div>
+                <div class="skill-card">Node.js</div>
+                <div class="skill-card">Teamwork</div>
+                <div class="skill-card">Problem Solving</div>
+                <div class="skill-card">Time Management</div>
+
+            </div>
+
+        </section>
+
+        <section id="languages">
+
+            <h2 class="section-title">Languages</h2>
+
+            <div class="languages-grid">
+
+                <div class="language-card">Arabic</div>
+                <div class="language-card">English</div>
+
+            </div>
+
+        </section>
+
+        <section id="contact">
+
+            <div class="contact-box">
+
+                <h2>Contact Me</h2>
+
+                <p>
+                    Email:
+                    <a href="mailto:fatmamohhassan21@gmail.com">
+                        Send Me an Email
+                    </a>
+                </p>
+
+                <p>
+                    Visit my Portfolio website:
+                    <a href="https://portfoliofatmahassan.vercel.app/"
+                    target="_blank" rel="noopener noreferrer">
+                        Portfolio
+                    </a>
+                </p>
+
+                <p>
+                    GitHub:
+                    <a href="https://github.com/fatmaHassan22"
+                    target="_blank" rel="noopener noreferrer">
+                        Visit My GitHub
+                    </a>
+                </p>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <footer>
+        <p>© 2026 <span>Fatma Hassan</span>. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
