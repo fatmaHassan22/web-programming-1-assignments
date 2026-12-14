@@ -1,0 +1,121 @@
+
+:root {
+    --art-primary: #f4c542;
+    --art-dark: #222222;
+    --art-light: #ffffff;
+    --art-shadow: rgba(0, 0, 0, 0.12);
+    --art-radius: 15px;
+    --art-transition: 0.4s ease;
+}
+
+#portfolio {
+    padding: 60px 20px;
+    overflow: hidden;
+}
+
+.portfolio-description {
+    color: #666;
+    margin: 15px auto 35px;
+    line-height: 1.7;
+}
+
+.artwork-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.artwork-card {
+    background: var(--art-light);
+    border-radius: var(--art-radius);
+    overflow: hidden;
+    box-shadow: 0 5px 20px var(--art-shadow);
+
+    animation: fadeInUp 1s ease forwards;
+
+    transition:
+        transform var(--art-transition),
+        box-shadow var(--art-transition);
+}
+
+.artwork-card:hover {
+    transform: translateY(-12px) scale(1.03);
+    box-shadow: 0 15px 30px var(--art-shadow);
+}
+
+.artwork-image {
+    height: 280px;
+    overflow: hidden;
+    background: #f5f5f5;
+}
+
+.artwork-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    transition: transform 0.6s ease;
+}
+
+.artwork-card:hover img {
+    transform: scale(1.1) rotate(2deg);
+}
+
+.artwork-info {
+    padding: 20px;
+}
+
+.artwork-info h3 {
+    color: var(--art-dark);
+    margin-bottom: 10px;
+}
+
+.artwork-info p {
+    color: #777;
+    font-size: 14px;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 768px) {
+    .artwork-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .artwork-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .artwork-image {
+        height: 250px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .artwork-card {
+        animation: none;
+        transition: none;
+    }
+
+    .artwork-card:hover,
+    .artwork-card:hover img {
+        transform: none;
+    }
+}
+
+
+
