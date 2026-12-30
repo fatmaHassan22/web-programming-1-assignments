@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Blog - n8n</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            color: #222;
+            background-color: #fafafa;
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            border-bottom: 1px solid #e0e0e0;
+            padding-bottom: 16px;
+            margin-bottom: 24px;
+        }
+
+        header h1 {
+            margin: 0 0 10px 0;
+            font-size: 1.8rem;
+        }
+
+        nav a {
+            margin-right: 16px;
+            text-decoration: none;
+            color: #0066cc;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .layout {
+            display: flex;
+            gap: 28px;
+            align-items: flex-start;
+        }
+
+        main {
+            flex: 2;
+            min-width: 0;
+        }
+
+        aside {
+            flex: 1;
+            min-width: 240px;
+            background-color: #fff;
+            border: 1px solid #e5e5e5;
+            border-radius: 6px;
+            padding: 16px 20px;
+        }
+
+        @media (max-width: 720px) {
+            .layout {
+                flex-direction: column;
+            }
+
+            aside {
+                width: 100%;
+                min-width: 0;
+            }
+        }
+
+        h2,
+        h3 {
+            color: #111;
+            margin-top: 24px;
+        }
+
+        article p:first-of-type {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        figure {
+            margin: 20px 0;
+        }
+
+        img,
+        iframe {
+            max-width: 100%;
+            border-radius: 6px;
+        }
+
+        figcaption {
+            font-size: 0.85rem;
+            color: #555;
+            margin-top: 6px;
+        }
+
+        aside h2:first-child {
+            margin-top: 0;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        a {
+            color: #0066cc;
+        }
+
+        footer {
+            border-top: 1px solid #e0e0e0;
+            margin-top: 32px;
+            padding-top: 16px;
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        address {
+            font-style: normal;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>My Tech Blog</h1>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#post">Article</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <div class="layout">
+        <main>
+            <article id="post">
+                <h2>What is n8n?</h2>
+                <p>Posted on <time datetime="2026-12-30">December 30, 2026</time></p>
+
+                <p>n8n is a tool for workflow automation. It helps us connect different apps together, so some tasks can
+                    be
+                    done automatically instead of doing them by hand.</p>
+
+                <figure>
+                    <img src="https://picsum.photos/id/0/800/450" alt="A laptop on a desk">
+                    <figcaption>Figure 1: Automation can save a lot of time.</figcaption>
+                </figure>
+
+                <h3>How does it work?</h3>
+                <p>In n8n we build a workflow. A workflow is made of steps called nodes. The first node is usually a
+                    trigger, which starts the workflow.</p>
+
+                <p>For example, when someone fills in a form, n8n can save the data in a spreadsheet and then send an
+                    email.
+                </p>
+
+                <h3>Video</h3>
+                <figure>
+                    <iframe src="https://www.youtube.com/embed/71CdgrldGeE" title="n8n course for beginners" width="560"
+                        height="315" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    <figcaption>A beginner course about n8n.</figcaption>
+                </figure>
+            </article>
+        </main>
+
+        <aside>
+            <h2 id="about">About Me</h2>
+            <p>I am a university student and I am learning web development.</p>
+
+            <h2>Useful Links</h2>
+            <ul>
+                <li><a href="https://docs.n8n.io/">n8n Docs</a></li>
+                <li><a href="https://n8n.io/integrations">n8n Integrations</a></li>
+            </ul>
+        </aside>
+    </div>
+
+    <footer id="contact">
+        <address>
+            Written by fatma hassan<br>
+            <a href="mailto:yourname@example.com">fatma2112ha@gamil.com</a>
+        </address>
+        <p>&copy; 2026 my tech blog</p>
+    </footer>
+
+</body>
+
+</html>
